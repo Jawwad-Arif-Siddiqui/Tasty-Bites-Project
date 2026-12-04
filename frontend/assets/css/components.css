@@ -1,0 +1,101 @@
+/* Reusable components */
+/* ---------- buttons ---------- */
+.tb-btn-primary{background:var(--tb);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:700;box-shadow:0 10px 22px rgba(241,90,36,.22);transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.tb-btn-primary:hover{background:var(--tb-dark);color:#fff;transform:translateY(-2px);box-shadow:0 14px 28px rgba(241,90,36,.3)}
+.tb-btn-primary:active{transform:translateY(0) scale(.98)}
+.tb-btn-primary:disabled{opacity:.6;transform:none}
+
+/* ---------- food image states ---------- */
+.food-media,.product-media,.ci-img,.di-info,.tb-category-tile{background:#f1ede7}
+.food-media,.product-media,.ci-img,.tb-category-tile{background:linear-gradient(100deg,#f1ede7 30%,#f8f5f0 50%,#f1ede7 70%);background-size:800px 100%;animation:shimmer 1.4s linear infinite}
+.food-img{transition:opacity .5s ease,transform .6s var(--ease)}
+.food-img.is-loading{opacity:0}
+.food-img.is-loaded{opacity:1}
+.food-img-fallback{display:grid;place-items:center;background:linear-gradient(135deg,#ffe6d8,#fff4ea);font-size:3.2rem;width:100%;height:100%}
+.food-img-fallback span{filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+
+/* ---------- food card ---------- */
+.food-card{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--tb-line)!important;border-radius:20px!important;overflow:hidden;box-shadow:none;transition:transform .35s var(--ease),box-shadow .35s}
+.food-card:hover{transform:translateY(-7px);box-shadow:0 22px 44px rgba(31,36,48,.13)!important}
+.food-media{position:relative;height:200px;overflow:hidden}
+.food-media a{display:block;height:100%}
+.food-card .card-img-top{width:100%;height:200px;object-fit:cover}
+.food-card:hover .food-media .food-img{transform:scale(1.09)}
+.food-media::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent);pointer-events:none}
+.food-tags{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.food-tag{font-size:.68rem;font-weight:800;letter-spacing:.03em;padding:5px 10px;border-radius:30px;color:#fff;background:var(--tb-ink);box-shadow:0 4px 10px rgba(0,0,0,.18);width:max-content}
+.tag-bestseller,.tag-popular{background:linear-gradient(90deg,#f15a24,#ff8a3c)}
+.tag-new{background:var(--tb-green)}
+.tag-spicy{background:#d62839}
+.tag-chefpick{background:#6c3fd4}
+.tag-limited{background:#ffc53d;color:#3a2a00}
+.tag-offer{background:var(--tb-green)}
+.food-heart{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#555;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.14);transition:transform .2s,color .2s;backdrop-filter:blur(4px)}
+.food-heart:hover{transform:scale(1.1)}
+.food-heart.liked{color:#e63950;animation:heart .5s var(--ease)}
+.food-time{position:absolute;left:12px;bottom:10px;z-index:2;color:#fff;font-size:.72rem;font-weight:600;display:inline-flex;gap:5px;align-items:center}
+.food-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.restaurant-badge{font-size:.72rem;background:#f7f5f1;padding:5px 9px;border-radius:8px;color:#6f6c67;display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-bottom:10px}
+.restaurant-badge i{color:var(--tb)}
+.food-title{font-size:1.02rem;font-weight:700;margin:0 0 6px;letter-spacing:-.02em;transition:color .2s;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.food-link:hover .food-title{color:var(--tb)}
+.food-meta{display:flex;align-items:center;gap:6px;font-size:.82rem;margin-bottom:8px}
+.food-delivery{font-size:.76rem;color:#777;margin-bottom:14px}
+.food-delivery i{color:var(--tb);margin-right:5px}
+.food-delivery .free,.food-delivery .free i{color:var(--tb-green);font-weight:700}
+.food-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.food-price{font-family:Manrope,sans-serif;font-weight:800;font-size:1.25rem;color:var(--tb-ink);letter-spacing:-.03em}
+.food-price small{font-size:.7rem;font-weight:700;color:var(--tb-muted);margin-right:2px}
+.add-btn{display:inline-flex;align-items:center;gap:7px;border:0;background:var(--tb);color:#fff;font-weight:700;font-size:.84rem;padding:9px 16px;border-radius:30px;box-shadow:0 6px 14px rgba(241,90,36,.25);transition:transform .2s var(--ease),background .25s,box-shadow .2s}
+.add-btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(241,90,36,.32)}
+.add-btn:active{transform:scale(.94)}
+.add-btn.added{background:var(--tb-green);box-shadow:0 6px 14px rgba(31,164,99,.3);animation:pop .45s var(--ease)}
+
+/* ---------- promo banner ---------- */
+.promo{position:relative;height:320px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-md);background:var(--tb-ink)}
+.promo-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;transform:scale(1.06)}
+.promo-slide.active{opacity:1;visibility:visible;transform:scale(1);transition:opacity .9s ease,visibility .9s,transform 6s linear}
+.promo-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,17,22,.88) 0%,rgba(15,17,22,.5) 50%,rgba(15,17,22,.05) 100%)}
+.promo-copy{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 clamp(24px,6vw,70px);color:#fff;max-width:620px}
+.promo-copy>*{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.promo-slide.active .promo-copy>*{opacity:1;transform:none}
+.promo-slide.active .promo-copy>:nth-child(2){transition-delay:.12s}
+.promo-slide.active .promo-copy>:nth-child(3){transition-delay:.22s}
+.promo-slide.active .promo-copy>:nth-child(4){transition-delay:.32s}
+.promo-badge{background:var(--tb);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:30px;margin-bottom:14px}
+.promo h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:800;letter-spacing:-.05em;margin-bottom:8px}
+.promo p{color:#e6e3dd;margin-bottom:20px;max-width:440px}
+.promo-dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.promo-dots button{width:9px;height:9px;border-radius:9px;border:0;background:rgba(255,255,255,.5);padding:0;transition:width .3s,background .3s}
+.promo-dots button.active{width:28px;background:#fff}
+.promo-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px);transition:background .2s}
+.promo-arrow:hover{background:var(--tb)}
+.promo-arrow.prev{left:14px}.promo-arrow.next{right:14px}
+.promo-progress{position:absolute;left:0;bottom:0;height:4px;background:var(--tb);z-index:3;animation:progress 5s linear forwards}
+
+/* ---------- qty stepper (cart, drawer, product) ---------- */
+.qty-stepper{display:inline-flex;align-items:center;background:#f6f4f0;border-radius:30px;padding:4px;gap:2px}
+.qty-stepper button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--tb-ink);display:grid;place-items:center;font-size:.72rem;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:background .2s,color .2s,transform .15s}
+.qty-stepper button:hover{background:var(--tb);color:#fff}
+.qty-stepper button:active{transform:scale(.85)}
+.qty-stepper>span{min-width:34px;text-align:center;font-weight:800}
+.qty-stepper.sm button{width:26px;height:26px;font-size:.6rem}
+.qty-stepper.sm>span{min-width:26px;font-size:.85rem}
+
+/* ---------- free delivery bar ---------- */
+.freeship{background:#fff7f2;border:1px dashed #f5c3ac;border-radius:14px;padding:12px 14px;margin-bottom:18px}
+.freeship.done{background:#effaf4;border-color:#a8e0c1}
+.freeship-text{display:flex;gap:10px;align-items:center;font-size:.8rem;color:#6d5a50;margin-bottom:9px}
+.freeship-text i{color:var(--tb);font-size:1rem}
+.freeship.done .freeship-text i,.freeship.done .freeship-text{color:#177a4a}
+.freeship-track{height:7px;background:#f3dccf;border-radius:7px;overflow:hidden}
+.freeship.done .freeship-track{background:#cdeedd}
+.freeship-fill{height:100%;background:linear-gradient(90deg,#f15a24,#ffa23c);border-radius:7px;transition:width .6s var(--ease)}
+.freeship.done .freeship-fill{background:linear-gradient(90deg,#1fa463,#4fd18a)}
+.freeship.compact{margin:0 0 14px}
+
+/* sold-out dishes */
+.tag-soldout{background:#2b2f3a}
+.food-card.is-soldout .food-media .food-img,.food-card.is-soldout .food-media .food-img-fallback{filter:grayscale(1) brightness(.85)}
+.add-btn:disabled{background:#d8d5cf;box-shadow:none;cursor:not-allowed;transform:none}
+

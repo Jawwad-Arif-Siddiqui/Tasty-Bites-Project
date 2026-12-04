@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel | Tasty Bites</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/extras.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="adm-body">
+
+  <!-- Sign in -->
+  <div class="adm-login" id="adminLogin" hidden>
+    <form class="adm-login-box" id="loginForm" novalidate>
+      <div class="adm-login-mark"><i class="fas fa-utensils"></i></div>
+      <span class="adm-kicker">TASTY BITES MANAGEMENT</span>
+      <h2>Welcome back</h2>
+      <p>Sign in to manage your restaurant</p>
+      <div class="notice error" id="loginError" hidden></div>
+      <div class="field"><label for="loginEmail">Email</label><input class="input" id="loginEmail" name="email" type="email" value="admin@tastybites.com" autocomplete="username" required></div>
+      <div class="field"><label for="loginPassword">Password</label>
+        <div class="adm-pw"><input class="input" id="loginPassword" name="password" type="password" value="admin123" autocomplete="current-password" required><button type="button" id="togglePw" aria-label="Show or hide password"><i class="far fa-eye"></i></button></div></div>
+      <button class="adm-btn primary block" id="loginBtn">Sign in to dashboard <i class="fas fa-arrow-right"></i></button>
+      <a href="index.html" class="adm-back">&larr; Back to storefront</a>
+      <small class="adm-hint">Demo access: admin@tastybites.com / admin123</small>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="adm-shell" id="adminApp" hidden>
+    <div class="adm-scrim" id="adminScrim"></div>
+    <aside class="adm-sidebar" id="adminSidebar">
+      <a href="index.html" class="adm-logo"><span><i class="fas fa-utensils"></i></span><b>Tasty<em>Bites</em><small>ADMIN PANEL</small></b></a>
+      <div class="adm-nav-label">WORKSPACE</div>
+      <nav id="adminNav" aria-label="Admin sections"></nav>
+      <div class="adm-side-bottom">
+        <div class="adm-user"><div class="adm-avatar" id="adminAvatar">TB</div><div><b id="adminUser">Administrator</b><small>Store manager</small></div></div>
+        <a href="index.html" class="adm-side-link"><i class="fas fa-arrow-up-right-from-square"></i> View storefront</a>
+        <button type="button" class="adm-side-link" id="adminLogout"><i class="fas fa-arrow-right-from-bracket"></i> Sign out</button>
+      </div>
+    </aside>
+
+    <div class="adm-main">
+      <header class="adm-topbar">
+        <button type="button" class="adm-icon-btn burger" id="burger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        <div class="adm-crumb"><span>Tasty Bites / Management</span><h1 id="pageTitle">Overview</h1></div>
+        <div class="adm-top-actions">
+          <span class="adm-live" id="liveDot"><i></i><span id="liveText">System online</span></span>
+          <small class="adm-updated" id="updated"></small>
+          <button type="button" class="adm-icon-btn" id="refreshBtn" title="Refresh data" aria-label="Refresh data"><i class="fas fa-rotate"></i></button>
+          <button type="button" class="adm-btn primary hide-sm" id="addDishTop"><i class="fas fa-plus"></i> Add item</button>
+        </div>
+      </header>
+      <main class="adm-content" id="adminContent"></main>
+      <footer class="adm-footer">&copy; 2026 Tasty Bites &middot; Restaurant management workspace</footer>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/admin/admin.js"></script>
+</body>
+</html>

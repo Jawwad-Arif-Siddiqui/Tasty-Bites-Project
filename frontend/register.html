@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up | Tasty Bites</title>
+  <meta name="description" content="Join the Tasty Bites family in seconds.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/extras.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="register">
+<div class="auth-page">
+  <aside class="auth-visual">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=1400" alt="">
+    <div class="auth-visual-shade"></div>
+    <div class="auth-visual-copy">
+      <a href="index.html" class="auth-brand"><i class="fas fa-utensils"></i> Tasty Bites</a>
+      <h2>Good food is just a few taps away.</h2>
+      <p>Burgers, biryani, BBQ and desserts delivered fresh across Karachi.</p>
+      <div class="auth-chips"><span>🍔 Fast Food</span><span>🍛 Desi</span><span>🍰 Sweets</span></div>
+    </div>
+  </aside>
+  <main class="auth-form-side">
+    <div class="auth-card">
+      <a href="index.html" class="auth-mobile-brand"><i class="fas fa-utensils"></i> Tasty Bites</a>
+      <h1>Create your account</h1>
+      <p class="auth-sub">Join the Tasty Bites family in seconds.</p>
+      <form id="authForm" class="auth-form" novalidate>
+        <div class="notice error" id="formError" hidden></div>
+        <div class="auth-row row-2">
+          <div><label for="first_name">First name</label><div class="auth-field"><input class="input" id="first_name" name="first_name" required autocomplete="given-name"></div></div>
+          <div><label for="last_name">Last name</label><div class="auth-field"><input class="input" id="last_name" name="last_name" autocomplete="family-name"></div></div>
+        </div>
+        <label for="email">Email address</label>
+        <div class="auth-field"><i class="far fa-envelope"></i><input class="input" id="email" name="email" type="email" placeholder="name@example.com" required autocomplete="email"></div>
+        <label for="password">Password</label>
+        <div class="auth-field"><i class="fas fa-lock"></i><input class="input" id="password" name="password" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password"><button type="button" class="auth-eye" data-toggle-password aria-label="Show or hide password"><i class="far fa-eye"></i></button></div>
+        <button type="submit" id="submitBtn" class="btn tb-btn-primary btn-block btn-lg auth-submit">Sign up</button>
+      </form>
+      <div class="auth-foot">Already have an account? <a href="login.html">Log in</a><br><a href="index.html" class="auth-back"><i class="fas fa-arrow-left"></i> Back to home</a></div>
+    </div>
+  </main>
+</div>
+<script type="module" src="assets/js/pages/auth.js"></script>
+</body>
+</html>
